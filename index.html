@@ -3,258 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Centro Documental — Equipo</title>
+  <title>Centro Documental CETLOG — Equipo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
       --navy: #1e2446;
-      --navy-dark: #151933;
-      --navy-soft: #2a3361;
+      --navy-2: #2b3361;
       --orange: #ef790f;
-      --orange-hover: #d76705;
-      --orange-tint: rgba(239, 121, 15, 0.10);
-      --orange-ring: rgba(239, 121, 15, 0.28);
+      --orange-soft: #fff4ea;
+      --canvas: #f4f5f7;
       --white: #ffffff;
-      --canvas: #f5f7fc;
-      --surface: #ffffff;
-      --surface-alt: #f9fafe;
-      --border: #e4e8f2;
-      --border-strong: #cfd6e6;
+      --border: #dfe3ea;
       --text: #1e2446;
-      --muted: #5c6587;
-      --subtle: #8892b0;
-      --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
-      --shadow-sm: 0 1px 2px rgba(30, 36, 70, 0.04);
-      --shadow-md: 0 10px 28px -12px rgba(30, 36, 70, 0.12);
-      --shadow-lg: 0 24px 54px -18px rgba(21, 25, 51, 0.26);
-      --sidebar-w: 260px;
-      --drawer-w: 420px;
+      --muted: #5e667a;
+      --sidebar-w: 252px;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     html, body {
-      min-height: 100%;
-      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
       background: var(--canvas);
       color: var(--text);
-      -webkit-font-smoothing: antialiased;
+      font-family: var(--font-sans);
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .mono {
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(239, 121, 15, 0.1) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 92% 8%, rgba(0, 0, 0, 0.45), transparent 45%);
+      -webkit-mask-image: radial-gradient(circle at 92% 8%, rgba(0, 0, 0, 0.45), transparent 45%);
     }
 
-    /* Shell */
-    .shell {
+    .app-shell {
+      position: relative;
+      z-index: 1;
       display: flex;
       min-height: 100vh;
       width: 100%;
     }
 
-    /* Sidebar fija */
+    /* Sidebar editorial CETLOG */
     .sidebar {
       width: var(--sidebar-w);
       background: var(--navy);
-      color: var(--white);
+      color: #d6dbe8;
       position: fixed;
       inset: 0 auto 0 0;
-      z-index: 40;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+      transition: transform 0.2s ease;
     }
 
-    .sidebar-header {
-      padding: 22px 20px 18px;
+    .brand-box {
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .brand-cube {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: var(--white);
       display: grid;
       place-items: center;
-      color: var(--white);
-      position: relative;
+      font-weight: 800;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
-    .brand-badge::after {
-      content: "";
-      position: absolute;
-      top: -2px;
-      right: -2px;
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--orange);
-      box-shadow: 0 0 0 2px var(--navy);
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
     }
 
-    .brand-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-    }
-
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.58);
+    .brand-sub {
+      font-size: 11px;
+      color: #aeb6cc;
       margin-top: 2px;
     }
 
-    .sidebar-nav {
+    .nav-section {
+      padding: 16px 12px;
       flex: 1;
       overflow-y: auto;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
 
-    .nav-section-title {
+    .nav-label {
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: rgba(255, 255, 255, 0.45);
-      padding: 6px 12px;
+      letter-spacing: 0.1em;
+      color: #8f98b2;
+      padding: 0 10px 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .nav-btn {
       width: 100%;
+      border: 0;
+      background: transparent;
+      color: #d6dbe8;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 0;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.78);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 500;
       cursor: pointer;
       text-align: left;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--white);
     }
 
     .nav-btn.active {
-      background: var(--white);
-      color: var(--navy);
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(10, 13, 30, 0.22);
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 600;
     }
 
-    .nav-btn-left {
+    .nav-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
-    }
-
-    .nav-btn-left span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .nav-count {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
+      font-size: 11px;
+      padding: 1px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
+      color: inherit;
     }
 
-    .nav-btn.active .nav-count {
-      background: var(--orange-tint);
-      color: var(--orange);
-    }
-
-    .sidebar-footer {
-      padding: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--navy-dark);
-    }
-
-    .role-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .role-row {
+    .sidebar-foot {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: #aeb6cc;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .role-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
+    .role-pill {
       padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
       color: var(--white);
-    }
-
-    body.is-admin .role-chip {
-      background: var(--orange);
-      color: var(--white);
-    }
-
-    .role-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #cbd5e1;
-    }
-
-    body.is-admin .role-dot {
-      background: var(--white);
-    }
-
-    .role-note {
       font-size: 11px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Main area */
+    .role-pill.admin {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    /* Área principal */
     .main {
       flex: 1;
       margin-left: var(--sidebar-w);
@@ -263,19 +208,13 @@
       flex-direction: column;
     }
 
-    /* Header flotante/compacto con glassmorphism */
     .topbar {
       position: sticky;
-      top: 12px;
+      top: 0;
       z-index: 25;
-      margin: 12px 24px 0;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -286,7 +225,7 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
       min-width: 220px;
     }
@@ -295,13 +234,12 @@
       display: none;
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--white);
       color: var(--navy);
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
+      place-items: center;
     }
 
     .search-wrap {
@@ -310,305 +248,177 @@
       max-width: 440px;
     }
 
-    .search-wrap svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      color: var(--subtle);
-      pointer-events: none;
-    }
-
     .search-wrap input {
       width: 100%;
       height: 36px;
-      padding: 0 64px 0 36px;
-      border-radius: 10px;
+      padding: 0 12px 0 36px;
+      border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--canvas);
-      font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--navy);
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-wrap input::placeholder { color: var(--subtle); }
-    .search-wrap input:focus {
       outline: none;
-      background: var(--white);
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(30, 36, 70, 0.08);
     }
 
-    .shortcut {
+    .search-wrap input:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    .search-icon {
       position: absolute;
-      right: 8px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      font-family: var(--font-mono);
-      font-size: 10px;
       color: var(--muted);
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 6px;
       pointer-events: none;
     }
 
-    .topbar-right {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .select-pill {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--navy);
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .select-pill:focus { outline: none; border-color: var(--navy); }
-
-    .seg-control {
+    .view-switch {
       display: inline-flex;
-      padding: 3px;
-      border-radius: 10px;
-      background: var(--canvas);
       border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--canvas);
     }
 
-    .seg-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+    .view-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      display: grid;
-      place-items: center;
+      padding: 7px 10px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .seg-btn.active {
-      background: var(--white);
-      color: var(--navy);
-      box-shadow: var(--shadow-sm);
+    .view-btn.active {
+      background: var(--navy);
+      color: var(--white);
     }
 
-    .btn {
+    .btn-primary {
+      border: 0;
+      background: var(--orange);
+      color: var(--white);
       height: 36px;
-      padding: 0 13px;
-      border-radius: 10px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #d96b09; }
+
+    .btn-secondary {
       border: 1px solid var(--border);
       background: var(--white);
       color: var(--navy);
-      font-family: var(--font-sans);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.15s ease;
-      white-space: nowrap;
     }
 
-    .btn:hover { background: var(--surface-alt); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--navy); }
 
-    .btn-navy {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--white);
-    }
-    .btn-navy:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
-
-    .btn-orange {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--white);
-      box-shadow: 0 6px 16px -6px var(--orange-ring);
-    }
-    .btn-orange:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.18);
-      color: var(--white);
-    }
-    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
-
-    .btn-danger {
-      color: #b91c1c;
-      border-color: #fecaca;
-      background: #fff5f5;
-    }
-    .btn-danger:hover { background: #fee2e2; }
-
-    .admin-only { display: none !important; }
-    body.is-admin .admin-only { display: inline-flex !important; }
-
-    /* Content */
     .content {
-      padding: 20px 24px 44px;
+      padding: 22px 24px 48px;
+      max-width: 1320px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 18px;
-      max-width: 1480px;
-      width: 100%;
     }
 
-    .hero-strip {
+    /* Banner editorial sobrio */
+    .hero-banner {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--orange);
+      border-radius: 6px;
+      padding: 18px 22px;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
 
-    .page-title {
-      font-size: 22px;
+    .hero-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.025em;
       color: var(--navy);
     }
 
-    .page-desc {
-      font-size: 12.5px;
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
       color: var(--muted);
-      margin-top: 3px;
     }
 
-    .status-pill-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-    }
-
-    .mode-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    body.is-admin .mode-badge {
-      background: var(--orange-tint);
-      border-color: var(--orange-ring);
-      color: var(--navy);
-    }
-
-    /* Franja superior compacta (métricas + acceso rápido) */
-    .metrics-row {
+    /* KPIs */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .metric-card {
+    .kpi-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 6px;
       padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
 
-    .metric-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--subtle);
-    }
-
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 21px;
+    .kpi-label {
+      font-size: 11px;
       font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
       color: var(--navy);
       margin-top: 4px;
     }
 
-    .metric-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--canvas);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .metric-card.orange .metric-icon {
-      background: var(--orange-tint);
-      color: var(--orange);
-    }
-
-    /* Quick chips */
-    .quick-chips {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .quick-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .quick-chip:hover { border-color: var(--border-strong); background: var(--surface-alt); }
-    .quick-chip.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--white);
-    }
-
-    .quick-chip .mono {
-      font-size: 10px;
-      opacity: 0.72;
-    }
-
-    /* Table */
+    /* Tabla limpia (solo Documento, Categoría, Formato, Acciones) */
     .table-panel {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 6px;
       overflow: hidden;
     }
 
@@ -617,52 +427,48 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      text-align: left;
     }
 
     thead th {
-      text-align: left;
-      padding: 12px 16px;
-      font-size: 10px;
+      background: #f8f9fb;
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eef1f5;
+      vertical-align: middle;
     }
 
     tbody tr {
-      border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.12s ease;
     }
 
-    tbody tr:last-child { border-bottom: 0; }
-    tbody tr:hover { background: #f8faff; }
-    tbody tr.active-row { background: var(--orange-tint); }
-
-    tbody td {
-      padding: 13px 16px;
-      vertical-align: middle;
-    }
+    tbody tr:hover { background: #fafbfd; }
+    tbody tr.active-row { background: var(--orange-soft); }
 
     .doc-cell {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 260px;
+      min-width: 0;
     }
 
     .thumb-box {
-      position: relative;
-      width: 58px;
-      height: 42px;
-      border-radius: 9px;
-      overflow: hidden;
+      width: 56px;
+      height: 40px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--canvas);
+      overflow: hidden;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -676,91 +482,38 @@
     }
 
     .thumb-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      background: linear-gradient(145deg, #f5f7fc 0%, #ffffff 100%);
-      color: var(--navy);
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .thumb-fallback[data-fmt="PPTX"],
-    .thumb-fallback[data-fmt="PNG"] {
-      background: linear-gradient(145deg, rgba(239, 121, 15, 0.16) 0%, #ffffff 100%);
-      color: var(--orange-hover);
-    }
-
-    .doc-badge-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--canvas);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
       color: var(--navy);
-      flex-shrink: 0;
-    }
-
-    .doc-badge-box[data-fmt="PPTX"],
-    .doc-badge-box[data-fmt="PNG"] {
-      background: var(--orange-tint);
-      border-color: var(--orange-ring);
-      color: var(--orange);
     }
 
     .doc-title {
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--navy);
-      line-height: 1.3;
+      margin: 0;
     }
 
     .doc-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: #f1f3f7;
       color: var(--navy);
-      white-space: nowrap;
+      border: 1px solid #e2e6ee;
     }
 
-    .tag-vigente {
-      background: rgba(30, 36, 70, 0.06);
-      border-color: rgba(30, 36, 70, 0.16);
-      color: var(--navy);
-    }
-
-    .tag-revision {
-      background: var(--orange-tint);
-      border-color: var(--orange-ring);
-      color: var(--orange-hover);
-    }
-
-    .tag-archivado {
-      background: #f1f3f9;
-      border-color: var(--border);
-      color: var(--muted);
-    }
+    .mono { font-family: var(--font-mono); }
 
     .actions-cell {
       display: inline-flex;
@@ -769,70 +522,61 @@
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--white);
       color: var(--navy);
-      display: grid;
+      display: inline-grid;
       place-items: center;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.14s ease;
     }
 
-    .icon-btn:hover { border-color: var(--navy); background: var(--canvas); }
-    .icon-btn.fav { color: var(--orange); border-color: var(--orange-ring); background: var(--orange-tint); }
-    .icon-btn.canva { color: var(--orange); border-color: var(--orange-ring); background: var(--orange-tint); }
+    .icon-btn:hover { border-color: var(--navy); }
+    .icon-btn.fav { color: var(--orange); border-color: #f3c499; background: var(--orange-soft); }
+    .icon-btn.canva { color: var(--orange); }
 
-    /* Grid */
+    /* Cuadrícula */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
     .doc-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 6px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
 
-    .doc-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    .doc-card.active-card {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 2px var(--orange-ring);
-    }
+    .doc-card:hover { border-color: var(--navy); }
+    .doc-card.active-card { border-color: var(--orange); }
 
     .doc-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
     .card-preview {
-      position: relative;
-      height: 138px;
-      border-radius: 12px;
-      overflow: hidden;
+      width: 100%;
+      height: 132px;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background: linear-gradient(145deg, #f5f7fc 0%, #ffffff 100%);
-      margin-top: 10px;
+      background: var(--canvas);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
     }
 
     .card-preview img {
@@ -840,108 +584,73 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.24s ease;
-    }
-
-    .doc-card:hover .card-preview img {
-      transform: scale(1.03);
     }
 
     .card-preview-fallback {
       width: 100%;
-      height: 100%;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(145deg, rgba(30, 36, 70, 0.05) 0%, rgba(239, 121, 15, 0.08) 100%);
-    }
-
-    .card-preview-fmt {
-      align-self: flex-start;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: var(--white);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .card-preview-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .card-preview-lines span {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(30, 36, 70, 0.14);
-    }
-
-    .card-preview-lines .line-accent {
-      width: 44%;
-      background: var(--orange);
-    }
-
-    .doc-card-desc {
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .doc-card-foot {
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
     }
 
-    /* Drawer con glassmorphism */
+    .card-preview-fmt {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .card-preview-lines span {
+      display: block;
+      height: 6px;
+      border-radius: 3px;
+      background: #dfe3ea;
+      margin-bottom: 5px;
+    }
+
+    .card-preview-lines .line-accent {
+      width: 42%;
+      background: #f5c396;
+    }
+
+    .doc-card-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .doc-card-foot {
+      padding-top: 10px;
+      border-top: 1px solid #eef1f5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Drawer de vista previa */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(21, 25, 51, 0.28);
-      backdrop-filter: blur(3px);
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      background: rgba(18, 22, 42, 0.35);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
     }
 
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-backdrop.open { display: flex; }
 
     .drawer {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      bottom: 12px;
-      width: min(var(--drawer-w), calc(100vw - 24px));
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      z-index: 55;
+      width: min(460px, 100vw);
+      background: var(--white);
+      height: 100%;
       display: flex;
       flex-direction: column;
-      transform: translateX(calc(100% + 28px));
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
+      border-left: 1px solid var(--border);
     }
 
-    .drawer.open { transform: translateX(0); }
-
     .drawer-head {
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: flex-start;
@@ -950,231 +659,63 @@
     }
 
     .drawer-body {
-      flex: 1;
+      padding: 20px;
       overflow-y: auto;
-      padding: 18px 20px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .preview-frame {
-      position: relative;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: linear-gradient(145deg, #f5f7fc 0%, #ffffff 100%);
-      overflow: hidden;
-      min-height: 204px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .preview-media {
-      position: relative;
+    .drawer-preview {
       width: 100%;
-      height: 196px;
+      height: 210px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       background: var(--canvas);
       overflow: hidden;
+      display: grid;
+      place-items: center;
     }
 
-    .preview-media img {
+    .drawer-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-    }
-
-    .preview-overlay-bar {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 10px 12px;
-      background: linear-gradient(180deg, rgba(21, 25, 51, 0) 0%, rgba(21, 25, 51, 0.78) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .zoom-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--navy);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .zoom-btn:hover { background: var(--white); }
-
-    .preview-placeholder {
-      flex: 1;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .preview-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .preview-bars span {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(30, 36, 70, 0.12);
-    }
-
-    .preview-bars .bar-navy { width: 72%; height: 8px; background: var(--navy); }
-    .preview-bars .bar-orange { width: 42%; background: var(--orange); }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: rgba(21, 25, 51, 0.84);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox-card {
-      width: min(920px, 100%);
-      background: var(--white);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      max-height: 92vh;
-    }
-
-    .lightbox-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .lightbox-stage {
-      background: var(--canvas);
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      flex: 1;
-    }
-
-    .lightbox-stage img {
-      max-width: 100%;
-      max-height: 70vh;
-      border-radius: 12px;
-      object-fit: contain;
-      box-shadow: var(--shadow-md);
-    }
-
-    .field-hint {
-      font-size: 10.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .inline-helper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .link-action {
-      background: none;
-      border: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--orange);
-      cursor: pointer;
-    }
-
-    .link-action:hover { text-decoration: underline; }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .meta-item {
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .meta-item small {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--subtle);
-      margin-bottom: 3px;
-    }
-
-    .meta-item strong {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--navy);
     }
 
     .drawer-foot {
       padding: 14px 20px;
       border-top: 1px solid var(--border);
-      background: var(--surface-alt);
       display: flex;
-      flex-direction: column;
       gap: 8px;
+      justify-content: flex-end;
     }
 
-    /* Modals */
-    dialog {
-      margin: auto;
-      width: min(560px, 94vw);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 0;
+    /* Modal alta */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 42, 0.45);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(520px, 100%);
       background: var(--white);
-      color: var(--navy);
-      box-shadow: var(--shadow-lg);
-    }
-
-    dialog::backdrop {
-      background: rgba(21, 25, 51, 0.45);
-      backdrop-filter: blur(4px);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
 
     .modal-head {
-      padding: 18px 22px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1182,721 +723,469 @@
     }
 
     .modal-body {
-      padding: 20px 22px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 74vh;
-      overflow-y: auto;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.span-2 { grid-column: 1 / -1; }
 
     .field label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--canvas);
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--navy);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
+      margin-bottom: 4px;
     }
 
-    .field textarea { min-height: 76px; resize: vertical; }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      background: var(--white);
-      border-color: var(--navy);
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--navy);
     }
 
     .modal-foot {
-      padding: 14px 22px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
-      background: var(--surface-alt);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
 
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-
     .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
       background: var(--navy);
       color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
+      border-radius: 6px;
       border-left: 4px solid var(--orange);
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 12px;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
-      pointer-events: auto;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
     }
 
-    .empty-box {
-      background: var(--white);
-      border: 1px dashed var(--border-strong);
-      border-radius: 16px;
-      padding: 46px 24px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .toast.show { display: block; }
 
-    .sidebar-backdrop {
+    .overlay-mobile {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(21, 25, 51, 0.45);
+      background: rgba(15, 19, 36, 0.45);
       z-index: 35;
     }
 
     @media (max-width: 1024px) {
-      .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 820px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .sidebar-backdrop.open { display: block; }
+      .overlay-mobile.open { display: block; }
       .main { margin-left: 0; }
-      .menu-btn { display: inline-flex; }
-      .topbar { margin: 10px 14px 0; }
-      .content { padding: 16px 14px 36px; }
-    }
-
-    @media (max-width: 580px) {
-      .metrics-row, .grid-2 { grid-template-columns: 1fr; }
-      .shortcut { display: none; }
+      .menu-btn { display: inline-grid; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+  <div id="mobileOverlay" class="overlay-mobile" onclick="toggleSidebar()"></div>
 
-  <div class="shell">
-    <!-- Barra lateral fija -->
-    <aside class="sidebar" id="sidebar" aria-label="Categorías documentales">
-      <div class="sidebar-header">
-        <div class="brand-badge">
-          <i data-lucide="layers" style="width:18px;height:18px;"></i>
-        </div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-box">
+        <div class="brand-cube">c</div>
         <div>
-          <div class="brand-name">Centro Documental</div>
-          <div class="brand-tag">Equipo · Drive &amp; Canva</div>
+          <div class="brand-title">CETLOG</div>
+          <div class="brand-sub">Centro Documental</div>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <div class="nav-section-title">Explorar</div>
-        <div id="navGeneral"></div>
+      <div class="nav-section">
+        <div class="nav-label">Vistas</div>
+        <ul class="nav-list" id="navViews"></ul>
 
-        <div class="nav-section-title" style="margin-top:8px;">Por tipo</div>
-        <div id="navCategories"></div>
-      </nav>
+        <div class="nav-label">Categorías</div>
+        <ul class="nav-list" id="navCategories"></ul>
+      </div>
 
-      <div class="sidebar-footer">
-        <div class="role-box">
-          <div class="role-row">
-            <span class="role-chip" id="roleChip">
-              <span class="role-dot"></span>
-              <span id="roleLabel">Solo lectura</span>
-            </span>
-            <span class="mono" style="font-size:10px;color:rgba(255,255,255,0.5);" id="connTag">LOCAL</span>
-          </div>
-          <p class="role-note" id="roleNote">
-            Vista pública para el equipo. Enlaces editables de Canva ocultos.
-          </p>
-          <button class="btn btn-outline-light" style="width:100%;" id="authBtn" onclick="handleAuth()">
-            <i data-lucide="lock" style="width:14px;height:14px;"></i>
-            <span>Iniciar sesión Admin</span>
-          </button>
-        </div>
+      <div class="sidebar-foot">
+        <span id="roleLabel">Modo Equipo</span>
+        <button type="button" id="roleToggleBtn" class="role-pill" onclick="toggleRole()">Admin</button>
       </div>
     </aside>
 
-    <!-- Área principal -->
     <div class="main">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Abrir menú">
-            <i data-lucide="menu" style="width:17px;height:17px;"></i>
+          <button type="button" class="menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+            <i data-lucide="menu" style="width:16px;height:16px;"></i>
           </button>
           <div class="search-wrap">
-            <i data-lucide="search"></i>
-            <input id="searchInput" type="search" placeholder="Buscar documento, código o responsable..." autocomplete="off" />
-            <span class="shortcut" id="shortcutBadge">Ctrl K</span>
+            <i data-lucide="search" class="search-icon" style="width:15px;height:15px;"></i>
+            <input id="searchInput" type="search" placeholder="Buscar documento, categoría o formato..." oninput="handleSearch(this.value)" />
           </div>
         </div>
 
-        <div class="topbar-right">
-          <select class="select-pill" id="formatFilter" aria-label="Filtrar por formato" onchange="setFormat(this.value)">
-            <option value="ALL">Todos los formatos</option>
-            <option value="PDF">PDF</option>
-            <option value="PPTX">PPTX</option>
-            <option value="XLSX">XLSX</option>
-            <option value="DOCX">DOCX</option>
-            <option value="PNG">PNG</option>
-          </select>
-
-          <div class="seg-control" role="group" aria-label="Cambiar vista">
-            <button class="seg-btn active" id="btnTable" title="Vista Tabla" onclick="setView('table')">
-              <i data-lucide="rows-3" style="width:15px;height:15px;"></i>
+        <div class="topbar-actions">
+          <div class="view-switch">
+            <button type="button" id="btnTable" class="view-btn active" onclick="setView('table')" title="Vista tabla">
+              <i data-lucide="table-2" style="width:15px;height:15px;"></i>
             </button>
-            <button class="seg-btn" id="btnGrid" title="Vista Cuadrícula" onclick="setView('grid')">
+            <button type="button" id="btnGrid" class="view-btn" onclick="setView('grid')" title="Vista cuadrícula">
               <i data-lucide="layout-grid" style="width:15px;height:15px;"></i>
             </button>
           </div>
-
-          <button class="btn btn-orange admin-only" onclick="openDocModal()">
+          <button type="button" id="addDocBtn" class="btn-primary" onclick="openAddModal()" style="display:none;">
             <i data-lucide="plus" style="width:15px;height:15px;"></i>
-            <span>Registrar documento</span>
+            Nuevo
           </button>
         </div>
       </header>
 
       <main class="content">
-        <div class="hero-strip">
+        <section class="hero-banner">
           <div>
-            <h1 class="page-title" id="pageTitle">Todos los documentos</h1>
-            <p class="page-desc" id="pageDesc">Repositorio centralizado con archivos finales en Google Drive.</p>
+            <div class="hero-kicker">Entrenamiento Técnico en Logística</div>
+            <h1 id="pageTitle" class="hero-title">Todos los documentos</h1>
+            <p id="pageSub" class="hero-sub">Repositorio centralizado con vista previa rápida y enlaces de Google Drive.</p>
           </div>
-          <div class="status-pill-bar">
-            <span class="mode-badge" id="modeBadge">
-              <i data-lucide="eye" style="width:13px;height:13px;"></i>
-              <span id="modeBadgeText">Modo Solo Lectura</span>
-            </span>
-            <span class="mono" style="color:var(--muted);" id="countText">0 archivos</span>
-          </div>
-        </div>
+          <button type="button" class="btn-secondary" onclick="recoverPreview()">
+            <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+            Restablecer vista
+          </button>
+        </section>
 
-        <!-- Métricas compactas -->
-        <section class="metrics-row" aria-label="Métricas del repositorio">
-          <div class="metric-card">
-            <div>
-              <div class="metric-label">Total documentos</div>
-              <div class="metric-val" id="mTotal">0</div>
-            </div>
-            <div class="metric-icon"><i data-lucide="files" style="width:18px;height:18px;"></i></div>
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Documentos</div>
+            <div id="kpiTotal" class="kpi-value">0</div>
           </div>
-          <div class="metric-card">
-            <div>
-              <div class="metric-label">Vigentes</div>
-              <div class="metric-val" id="mActive">0</div>
-            </div>
-            <div class="metric-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></div>
+          <div class="kpi-card">
+            <div class="kpi-label">Categorías</div>
+            <div id="kpiCats" class="kpi-value">0</div>
           </div>
-          <div class="metric-card orange">
-            <div>
-              <div class="metric-label">En revisión</div>
-              <div class="metric-val" id="mReview">0</div>
-            </div>
-            <div class="metric-icon"><i data-lucide="clock" style="width:18px;height:18px;"></i></div>
+          <div class="kpi-card">
+            <div class="kpi-label">Favoritos</div>
+            <div id="kpiFavs" class="kpi-value">0</div>
           </div>
-          <div class="metric-card orange">
-            <div>
-              <div class="metric-label">Favoritos</div>
-              <div class="metric-val" id="mFavs">0</div>
-            </div>
-            <div class="metric-icon"><i data-lucide="star" style="width:18px;height:18px;"></i></div>
+          <div class="kpi-card">
+            <div class="kpi-label">Con Drive</div>
+            <div id="kpiDrive" class="kpi-value">0</div>
           </div>
         </section>
 
-        <!-- Acceso rápido -->
-        <section class="quick-chips" id="quickChips" aria-label="Acceso rápido por tipo"></section>
-
-        <!-- Explorador -->
         <section id="docsArea"></section>
       </main>
     </div>
   </div>
 
-  <!-- Inspector lateral -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="drawer" aria-label="Detalle de documento">
-    <div class="drawer-head">
-      <div style="min-width:0;">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-          <span class="tag mono" id="dCode">DOC-000</span>
-          <span class="tag" id="dStatus">Vigente</span>
-          <span class="tag mono" id="dFormat">PDF</span>
+  <!-- Drawer de Vista Previa -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="if(event.target===this)closeDrawer()">
+    <aside class="drawer" aria-label="Vista previa del documento">
+      <div class="drawer-head">
+        <div>
+          <span id="drawerCat" class="tag">Categoría</span>
+          <h2 id="drawerTitle" style="margin:6px 0 0;font-size:17px;font-weight:800;">Título</h2>
         </div>
-        <h2 style="font-size:15px;font-weight:700;line-height:1.35;" id="dTitle">Documento</h2>
+        <button type="button" class="icon-btn" onclick="closeDrawer()" aria-label="Cerrar">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
       </div>
-      <button class="icon-btn" onclick="closeDrawer()" aria-label="Cerrar panel">
-        <i data-lucide="x" style="width:15px;height:15px;"></i>
-      </button>
-    </div>
-
-    <div class="drawer-body">
-      <div class="preview-frame">
-        <div class="preview-media" id="dPreviewMedia">
-          <img id="dPreviewImg" src="" alt="" style="display:none;" />
-          <div class="preview-placeholder" id="dPreviewFallback">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);">
-              <span id="dCategory">Categoría</span>
-              <span class="mono" style="color:var(--navy);font-weight:700;" id="dVersion">v1.0</span>
-            </div>
-            <div class="preview-bars">
-              <span class="bar-navy"></span>
-              <span class="bar-orange"></span>
-              <span style="width:88%;"></span>
-              <span style="width:62%;"></span>
-            </div>
-            <div style="font-size:10.5px;color:var(--muted);">Sin imagen de preview cargada. Abre en Drive para inspeccionar el archivo.</div>
-          </div>
-          <div class="preview-overlay-bar" id="dPreviewOverlay" style="display:none;">
-            <span class="tag" style="background:rgba(255,255,255,0.92);color:var(--navy);" id="dPreviewCaption">Vista previa de descarga</span>
-            <button type="button" class="zoom-btn" id="dZoomBtn">
-              <i data-lucide="maximize-2" style="width:13px;height:13px;"></i>
-              <span>Ampliar</span>
-            </button>
-          </div>
+      <div class="drawer-body">
+        <div id="drawerPreview" class="drawer-preview"></div>
+        <p id="drawerDesc" style="margin:0;font-size:13px;color:var(--muted);line-height:1.55;"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="drawerFmt" class="tag mono">PDF</span>
+          <span id="drawerOwner" class="tag">CETLOG</span>
+          <span id="drawerSize" class="tag mono">—</span>
         </div>
       </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn-secondary" onclick="copySelectedLink()">Copiar enlace</button>
+        <a id="drawerDriveLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Abrir en Drive</a>
+      </div>
+    </aside>
+  </div>
 
-      <div>
-        <div class="metric-label" style="margin-bottom:6px;">Descripción</div>
-        <p style="font-size:12.5px;line-height:1.6;color:var(--navy);" id="dDesc"></p>
+  <!-- Modal Nuevo Documento -->
+  <div id="addModal" class="modal-backdrop" onclick="if(event.target===this)closeAddModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:14px;">Agregar documento</strong>
+        <button type="button" class="icon-btn" onclick="closeAddModal()">
+          <i data-lucide="x" style="width:15px;height:15px;"></i>
+        </button>
       </div>
-
-      <div class="meta-grid">
-        <div class="meta-item"><small>Responsable</small><strong id="dOwner">—</strong></div>
-        <div class="meta-item"><small>Actualizado</small><strong class="mono" id="dDate">—</strong></div>
-        <div class="meta-item"><small>Tamaño</small><strong class="mono" id="dSize">—</strong></div>
-        <div class="meta-item"><small>Distribución</small><strong>Google Drive</strong></div>
-      </div>
-
-      <div style="display:flex;gap:8px;">
-        <button class="btn" style="flex:1;" id="dFavBtn"><i data-lucide="star" style="width:14px;height:14px;"></i><span>Favorito</span></button>
-        <button class="btn" style="flex:1;" id="dCopyBtn"><i data-lucide="copy" style="width:14px;height:14px;"></i><span>Copiar enlace</span></button>
-      </div>
-
-      <div class="admin-only" style="gap:8px;width:100%;">
-        <button class="btn" style="flex:1;" id="dEditBtn"><i data-lucide="pencil" style="width:14px;height:14px;"></i><span>Editar</span></button>
-        <button class="btn btn-danger" style="flex:1;" id="dDeleteBtn"><i data-lucide="trash-2" style="width:14px;height:14px;"></i><span>Eliminar</span></button>
-      </div>
-    </div>
-
-    <div class="drawer-foot">
-      <a class="btn btn-navy" id="dDriveLink" href="#" target="_blank" rel="noopener noreferrer">
-        <i data-lucide="hard-drive" style="width:15px;height:15px;"></i>
-        <span>Abrir en Google Drive</span>
-      </a>
-      <a class="btn btn-orange admin-only" id="dCanvaLink" href="#" target="_blank" rel="noopener noreferrer">
-        <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
-        <span>Editar en Canva</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- Modal Login Admin -->
-  <dialog id="loginDialog">
-    <div class="modal-head">
-      <div>
-        <h3 style="font-size:15px;font-weight:700;">Acceso Administrador</h3>
-        <p style="font-size:11.5px;color:var(--muted);margin-top:2px;">Valida tu clave para editar registros y ver enlaces de Canva.</p>
-      </div>
-      <button class="icon-btn" onclick="loginDialog.close()"><i data-lucide="x" style="width:15px;height:15px;"></i></button>
-    </div>
-    <form onsubmit="submitLogin(event)">
-      <div class="modal-body">
-        <div class="field">
-          <label for="adminPass">Clave de administrador</label>
-          <input id="adminPass" type="password" required placeholder="Clave configurada en Apps Script" />
-        </div>
-        <p class="mono" style="font-size:10.5px;color:var(--muted);" id="loginHint">
-          Modo prueba local activo: cualquier clave habilita Admin en este navegador.
-        </p>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn" onclick="loginDialog.close()">Cancelar</button>
-        <button type="submit" class="btn btn-navy">Ingresar</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Modal Crear / Editar -->
-  <dialog id="docDialog">
-    <div class="modal-head">
-      <div>
-        <h3 style="font-size:15px;font-weight:700;" id="docModalTitle">Registrar documento</h3>
-        <p style="font-size:11.5px;color:var(--muted);margin-top:2px;">Conecta el enlace final de Drive y, si aplica, el editable de Canva.</p>
-      </div>
-      <button class="icon-btn" onclick="docDialog.close()"><i data-lucide="x" style="width:15px;height:15px;"></i></button>
-    </div>
-    <form id="docForm" onsubmit="submitDoc(event)">
-      <div class="modal-body">
-        <input type="hidden" id="fId" />
-        <div class="grid-2">
-          <div class="field"><label>Código</label><input id="fCode" class="mono" required placeholder="DOC-011" /></div>
-          <div class="field"><label>Versión</label><input id="fVersion" class="mono" required placeholder="v1.0" /></div>
-          <div class="field span-2"><label>Título</label><input id="fTitle" required placeholder="Brochure Comercial 2026" /></div>
+      <form onsubmit="submitNewDoc(event)">
+        <div class="modal-body">
           <div class="field">
-            <label>Categoría</label>
-            <select id="fCategory">
-              <option>Brochures</option>
-              <option>Material para ventas</option>
-              <option>Certificados</option>
-              <option>Procedimientos</option>
+            <label for="inTitle">Título</label>
+            <input id="inTitle" required placeholder="Ej. Manual WMS Picking" />
+          </div>
+          <div class="field">
+            <label for="inCat">Categoría</label>
+            <select id="inCat">
+              <option value="Brochures">Brochures</option>
+              <option value="Material para ventas">Material para ventas</option>
+              <option value="Certificados">Certificados</option>
+              <option value="Procedimientos">Procedimientos</option>
             </select>
           </div>
           <div class="field">
-            <label>Formato</label>
-            <select id="fFormat">
-              <option>PDF</option>
-              <option>PPTX</option>
-              <option>XLSX</option>
-              <option>DOCX</option>
-              <option>PNG</option>
+            <label for="inFmt">Formato</label>
+            <select id="inFmt">
+              <option value="PDF">PDF</option>
+              <option value="PPTX">PPTX</option>
+              <option value="DOCX">DOCX</option>
+              <option value="XLSX">XLSX</option>
             </select>
           </div>
-          <div class="field"><label>Responsable</label><input id="fOwner" required placeholder="Marketing" /></div>
           <div class="field">
-            <label>Estado</label>
-            <select id="fStatus">
-              <option>Vigente</option>
-              <option>En revisión</option>
-              <option>Archivado</option>
-            </select>
+            <label for="inDrive">URL Google Drive</label>
+            <input id="inDrive" type="url" placeholder="https://drive.google.com/file/d/..." />
           </div>
-          <div class="field"><label>Tamaño</label><input id="fSize" class="mono" placeholder="3.4 MB" /></div>
-          <div class="field"><label>Fecha</label><input id="fDate" type="date" class="mono" /></div>
-          <div class="field span-2"><label>URL Google Drive (vista/descarga)</label><input id="fDrive" type="url" required placeholder="https://drive.google.com/..." /></div>
-          <div class="field span-2">
-            <label>URL imagen de preview (lo que van a descargar)</label>
-            <input id="fPreview" type="url" placeholder="https://... (imagen PNG/JPG o enlace de Google Drive)" />
-            <div class="inline-helper">
-              <span class="field-hint">Si pegas un enlace de Drive, puedes convertirlo a vista directa.</span>
-              <button type="button" class="link-action" onclick="convertDrivePreviewInput()">Convertir enlace de Drive</button>
-            </div>
-          </div>
-          <div class="field span-2"><label>URL Canva (solo Admin)</label><input id="fCanva" type="url" placeholder="https://www.canva.com/design/..." /></div>
-          <div class="field span-2"><label>Descripción</label><textarea id="fDesc" placeholder="Resumen o notas de uso..."></textarea></div>
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn" onclick="docDialog.close()">Cancelar</button>
-        <button type="submit" class="btn btn-orange">Guardar</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <div class="lightbox-card" onclick="event.stopPropagation()">
-      <div class="lightbox-head">
-        <div style="min-width:0;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="tag mono" id="lbCode">DOC-000</span>
-            <span class="tag mono" id="lbFormat">PDF</span>
-            <strong style="font-size:13.5px;" id="lbTitle">Vista previa</strong>
+          <div class="field">
+            <label for="inDesc">Descripción</label>
+            <textarea id="inDesc" rows="3" placeholder="Resumen breve del documento"></textarea>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <a class="btn btn-navy" id="lbDrive" href="#" target="_blank" rel="noopener noreferrer">
-            <i data-lucide="hard-drive" style="width:14px;height:14px;"></i>
-            <span>Abrir en Drive</span>
-          </a>
-          <button class="icon-btn" onclick="closeLightbox()" aria-label="Cerrar ampliación">
-            <i data-lucide="x" style="width:15px;height:15px;"></i>
-          </button>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" onclick="closeAddModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
         </div>
-      </div>
-      <div class="lightbox-stage">
-        <img id="lbImg" src="" alt="" />
-      </div>
+      </form>
     </div>
   </div>
 
-  <div class="toast-wrap" id="toastWrap"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // Configura aquí tu Web App de Google Apps Script para producción compartida
-    const API_URL = "";
-
-    const CATEGORIES = [
-      { id: "Brochures", icon: "book-open" },
-      { id: "Material para ventas", icon: "briefcase" },
-      { id: "Certificados", icon: "award" },
-      { id: "Procedimientos", icon: "git-branch" }
-    ];
+    const CATEGORIES = ["Brochures", "Material para ventas", "Certificados", "Procedimientos"];
 
     const SEED_DOCS = [
-      { id: "1", code: "DOC-001", title: "Brochure Corporativo 2026", category: "Brochures", format: "PDF", version: "v3.1", owner: "Marketing", status: "Vigente", size: "5.2 MB", updated: "2026-12-10", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/1e2446/ffffff?text=Brochure+Corporativo+2026%0APreview+PDF", canvaUrl: "https://www.canva.com", description: "Dossier institucional con cobertura, soluciones y casos clave." },
-      { id: "2", code: "DOC-002", title: "Catálogo de Soluciones B2B", category: "Brochures", format: "PDF", version: "v2.0", owner: "Producto", status: "Vigente", size: "8.7 MB", updated: "2026-11-28", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/f5f7fc/1e2446?text=Catalogo+B2B%0APlanes+y+Alcance", canvaUrl: "https://www.canva.com", description: "Resumen visual de planes, alcances y comparativas." },
-      { id: "3", code: "DOC-003", title: "Deck Comercial Principal", category: "Material para ventas", format: "PPTX", version: "v4.2", owner: "Ventas", status: "Vigente", size: "15.4 MB", updated: "2026-12-15", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/ef790f/ffffff?text=Deck+Comercial%0APresentacion+Ventas", canvaUrl: "https://www.canva.com", description: "Presentación modular para reuniones con prospectos." },
-      { id: "4", code: "DOC-004", title: "Tarifario Vigente Q4", category: "Material para ventas", format: "XLSX", version: "2026.12", owner: "Finanzas", status: "Vigente", size: "910 KB", updated: "2026-12-16", driveUrl: "https://drive.google.com", previewUrl: "", canvaUrl: "", description: "Lista oficial de precios, descuentos y condiciones." },
-      { id: "5", code: "DOC-005", title: "Guía de Objeciones", category: "Material para ventas", format: "DOCX", version: "v1.6", owner: "Ventas", status: "En revisión", size: "1.3 MB", updated: "2026-12-06", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/1e2446/ef790f?text=Guia+de+Objeciones%0AEn+Revision", canvaUrl: "https://www.canva.com", description: "Respuestas recomendadas para cierre y negociación." },
-      { id: "6", code: "DOC-006", title: "Certificado ISO 9001:2015", category: "Certificados", format: "PDF", version: "Vig. 2027", owner: "Calidad", status: "Vigente", size: "1.1 MB", updated: "2026-10-12", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/ffffff/1e2446?text=ISO+9001:2015%0ACertificado+Vigente", canvaUrl: "", description: "Certificación vigente para procesos de licitación." },
-      { id: "7", code: "DOC-007", title: "Constancia de Homologación", category: "Certificados", format: "PDF", version: "2026", owner: "Administración", status: "Archivado", size: "780 KB", updated: "2026-08-14", driveUrl: "https://drive.google.com", previewUrl: "", canvaUrl: "", description: "Respaldo del ciclo anterior de proveedores." },
-      { id: "8", code: "DOC-008", title: "SOP Onboarding Clientes", category: "Procedimientos", format: "PDF", version: "v2.4", owner: "Operaciones", status: "Vigente", size: "2.5 MB", updated: "2026-12-02", driveUrl: "https://drive.google.com", previewUrl: "https://placehold.co/960x640/1e2446/ffffff?text=SOP+Onboarding%0AFlujo+Operativo", canvaUrl: "", description: "Paso a paso de activación, accesos y seguimiento." },
-      { id: "9", code: "DOC-009", title: "Checklist Control de Calidad", category: "Procedimientos", format: "XLSX", version: "v1.2", owner: "Calidad", status: "En revisión", size: "540 KB", updated: "2026-12-12", driveUrl: "https://drive.google.com", previewUrl: "", canvaUrl: "", description: "Matriz de validación previa a entrega final." }
+      { id: "1", title: "Brochure Corporativo CETLOG 2026", category: "Brochures", format: "PDF", owner: "Marketing", size: "5.4 MB", driveUrl: "https://drive.google.com/file/d/1A2B3C4D5E/view", canvaUrl: "", description: "Presentación institucional de programas, talleres y cobertura operativa." },
+      { id: "2", title: "Catálogo Entrenamiento en CD y WMS", category: "Brochures", format: "PDF", owner: "Operaciones", size: "8.1 MB", driveUrl: "https://drive.google.com/file/d/2B3C4D5E6F/view", canvaUrl: "", description: "Detalle de módulos prácticos para centros de distribución." },
+      { id: "3", title: "Deck Comercial Maestro", category: "Material para ventas", format: "PPTX", owner: "Comercial", size: "16.8 MB", driveUrl: "https://drive.google.com/file/d/3C4D5E6F7G/view", canvaUrl: "https://www.canva.com", description: "Presentación base para propuestas corporativas y homologaciones." },
+      { id: "4", title: "Tarifario Vigente Corporativo", category: "Material para ventas", format: "XLSX", owner: "Finanzas", size: "920 KB", driveUrl: "https://drive.google.com/file/d/4D5E6F7G8H/view", canvaUrl: "", description: "Lista de precios por grupo, modalidad y horas lectivas." },
+      { id: "5", title: "Certificado ISO 9001:2015", category: "Certificados", format: "PDF", owner: "Calidad", size: "1.1 MB", driveUrl: "https://drive.google.com/file/d/5E6F7G8H9I/view", canvaUrl: "", description: "Acreditación vigente del sistema de gestión de calidad." },
+      { id: "6", title: "SOP Operación de Montacargas y ERI", category: "Procedimientos", format: "PDF", owner: "SST", size: "3.2 MB", driveUrl: "https://drive.google.com/file/d/6F7G8H9I0J/view", canvaUrl: "", description: "Protocolo estándar de seguridad y respuesta inicial." }
     ];
 
-    const KEYS = {
-      DOCS: "cd_saas_docs_v1",
-      FAVS: "cd_saas_favs_v1",
-      VIEW: "cd_saas_view_v1"
-    };
-
     const state = {
-      docs: loadDocs(),
-      favs: JSON.parse(localStorage.getItem(KEYS.FAVS) || '["1","3"]'),
+      docs: [],
+      favs: [],
       category: "ALL",
-      format: "ALL",
+      onlyFavs: false,
       search: "",
-      view: localStorage.getItem(KEYS.VIEW) || "table",
-      selectedId: null,
+      view: "table",
       isAdmin: false,
-      token: ""
+      selectedId: null
     };
 
-    function loadDocs() {
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function safeUrl(url) {
       try {
-        const saved = JSON.parse(localStorage.getItem(KEYS.DOCS) || "null");
-        return Array.isArray(saved) && saved.length ? saved : SEED_DOCS.slice();
-      } catch {
-        return SEED_DOCS.slice();
+        const raw = String(url || "").trim();
+        if (!raw) return "#";
+        const u = new URL(raw, window.location.origin);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+      } catch (_e) {
+        return "#";
       }
     }
 
-    function saveLocal() {
-      localStorage.setItem(KEYS.DOCS, JSON.stringify(state.docs));
-      localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favs));
-      localStorage.setItem(KEYS.VIEW, state.view);
-    }
-
-    function renderAll() {
-      syncRole();
-      renderNav();
-      renderMetrics();
-      renderChips();
-      renderDocs();
-      if (state.selectedId && state.docs.some(d => d.id === state.selectedId)) {
-        fillDrawer(state.selectedId);
-      } else if (state.selectedId) {
-        closeDrawer();
+    function extractDriveId(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const rx of patterns) {
+        const m = raw.match(rx);
+        if (m && m[1]) return m[1];
       }
-      lucide.createIcons();
+      return "";
     }
 
-    function syncRole() {
-      document.body.classList.toggle("is-admin", state.isAdmin);
-      const hasApi = API_URL.startsWith("http");
-      document.getElementById("connTag").textContent = hasApi ? "CLOUD" : "LOCAL";
-      document.getElementById("loginHint").textContent = hasApi
-        ? "Se validará contra tu Web App de Google Apps Script."
-        : "Modo prueba local activo: cualquier clave habilita Admin en este navegador.";
-
-      document.getElementById("roleLabel").textContent = state.isAdmin ? "Administrador" : "Solo lectura";
-      document.getElementById("roleNote").textContent = state.isAdmin
-        ? "Edición habilitada. Puedes crear, editar, borrar y abrir Canva."
-        : "Vista pública para el equipo. Enlaces editables de Canva ocultos.";
-      document.getElementById("authBtn").innerHTML = state.isAdmin
-        ? '<i data-lucide="unlock" style="width:14px;height:14px;"></i><span>Cerrar sesión Admin</span>'
-        : '<i data-lucide="lock" style="width:14px;height:14px;"></i><span>Iniciar sesión Admin</span>';
-      document.getElementById("modeBadgeText").textContent = state.isAdmin ? "Modo Administrador" : "Modo Solo Lectura";
+    function getDriveThumbnail(driveUrl) {
+      const id = extractDriveId(driveUrl);
+      return id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000` : "";
     }
 
-    function renderNav() {
-      const favCount = state.docs.filter(d => state.favs.includes(d.id)).length;
-      document.getElementById("navGeneral").innerHTML = `
-        <button class="nav-btn ${state.category === "ALL" ? "active" : ""}" onclick="setCategory('ALL')">
-          <span class="nav-btn-left"><i data-lucide="layout-grid" style="width:15px;height:15px;"></i><span>Todos</span></span>
-          <span class="nav-count">${state.docs.length}</span>
-        </button>
-        <button class="nav-btn ${state.category === "FAV" ? "active" : ""}" onclick="setCategory('FAV')">
-          <span class="nav-btn-left"><i data-lucide="star" style="width:15px;height:15px;"></i><span>Favoritos</span></span>
-          <span class="nav-count">${favCount}</span>
-        </button>
-      `;
-
-      document.getElementById("navCategories").innerHTML = CATEGORIES.map(cat => {
-        const count = state.docs.filter(d => d.category === cat.id).length;
-        return `
-          <button class="nav-btn ${state.category === cat.id ? "active" : ""}" onclick="setCategory('${cat.id}')">
-            <span class="nav-btn-left"><i data-lucide="${cat.icon}" style="width:15px;height:15px;"></i><span>${cat.id}</span></span>
-            <span class="nav-count">${count}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function renderMetrics() {
-      document.getElementById("mTotal").textContent = state.docs.length;
-      document.getElementById("mActive").textContent = state.docs.filter(d => d.status === "Vigente").length;
-      document.getElementById("mReview").textContent = state.docs.filter(d => d.status === "En revisión").length;
-      document.getElementById("mFavs").textContent = state.docs.filter(d => state.favs.includes(d.id)).length;
-    }
-
-    function renderChips() {
-      const items = [{ id: "ALL", label: "Todos" }, ...CATEGORIES.map(c => ({ id: c.id, label: c.id }))];
-      document.getElementById("quickChips").innerHTML = items.map(it => {
-        const count = it.id === "ALL" ? state.docs.length : state.docs.filter(d => d.category === it.id).length;
-        return `
-          <button class="quick-chip ${state.category === it.id ? "active" : ""}" onclick="setCategory('${it.id}')">
-            <span>${esc(it.label)}</span>
-            <span class="mono">${count}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function getFiltered() {
-      const q = state.search.trim().toLowerCase();
-      return state.docs.filter(d => {
-        const okCat = state.category === "ALL"
-          || (state.category === "FAV" && state.favs.includes(d.id))
-          || d.category === state.category;
-        const okFmt = state.format === "ALL" || d.format === state.format;
-        const okQ = !q || [d.code, d.title, d.category, d.owner, d.format, d.description]
-          .some(v => String(v || "").toLowerCase().includes(q));
-        return okCat && okFmt && okQ;
-      });
-    }
-
-    function statusTag(status) {
-      if (status === "En revisión") return "tag-revision";
-      if (status === "Archivado") return "tag-archivado";
-      return "tag-vigente";
-    }
-
-    function renderDocs() {
-      const area = document.getElementById("docsArea");
-      const filtered = getFiltered();
-      document.getElementById("countText").textContent = `${filtered.length} ${filtered.length === 1 ? "archivo" : "archivos"}`;
-
-      if (!filtered.length) {
-        area.innerHTML = `
-          <div class="empty-box">
-            <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;">No hay documentos que coincidan</p>
-            <p style="font-size:12px;margin-bottom:14px;">Prueba limpiando los filtros o cambiando de categoría.</p>
-            <button class="btn" onclick="resetFilters()">Restablecer filtros</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (state.view === "grid") {
-        area.innerHTML = `<div class="cards-grid">${filtered.map(cardHtml).join("")}</div>`;
-        return;
-      }
-
-      area.innerHTML = `
-        <div class="table-panel">
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Código</th>
-                  <th>Documento</th>
-                  <th>Categoría</th>
-                  <th>Versión</th>
-                  <th>Estado</th>
-                  <th>Actualizado</th>
-                  <th style="text-align:right;">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>${filtered.map(rowHtml).join("")}</tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function normalizePreviewUrl(url) {
-      const s = String(url ?? "").trim();
-      if (!s) return "";
-      const driveFileMatch = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch) {
-        return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
-      }
-      const driveOpenMatch = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (s.includes("drive.google.com") && driveOpenMatch) {
-        return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1200`;
-      }
-      return s;
-    }
-
-    function convertDrivePreviewInput() {
-      const input = document.getElementById("fPreview");
-      const converted = normalizePreviewUrl(input.value);
-      if (!converted) return toast("Ingresa primero un enlace de Google Drive.");
-      input.value = converted;
-      toast("Enlace de preview convertido.");
+    function getDocById(id) {
+      return state.docs.find(d => String(d.id) === String(id)) || null;
     }
 
     function handleThumbError(imgEl) {
       if (!imgEl) return;
       imgEl.style.display = "none";
       const fallback = imgEl.nextElementSibling;
-      if (fallback) fallback.style.display = "flex";
+      if (fallback) fallback.style.display = "";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("mobileOverlay").classList.toggle("open");
+    }
+
+    function toggleRole() {
+      state.isAdmin = !state.isAdmin;
+      renderAll();
+      showToast(state.isAdmin ? "Modo Administrador activado" : "Modo Equipo activado");
+    }
+
+    function setView(v) {
+      state.view = v;
+      document.getElementById("btnTable").classList.toggle("active", v === "table");
+      document.getElementById("btnGrid").classList.toggle("active", v === "grid");
+      renderDocs();
+      refreshIcons();
+    }
+
+    function handleSearch(val) {
+      state.search = String(val || "").trim().toLowerCase();
+      renderDocs();
+      refreshIcons();
+    }
+
+    function selectView(onlyFavs) {
+      state.onlyFavs = onlyFavs;
+      state.category = "ALL";
+      document.getElementById("pageTitle").textContent = onlyFavs ? "Favoritos" : "Todos los documentos";
+      renderAll();
+    }
+
+    function selectCategory(cat) {
+      state.onlyFavs = false;
+      state.category = cat;
+      document.getElementById("pageTitle").textContent = cat === "ALL" ? "Todos los documentos" : cat;
+      renderAll();
+    }
+
+    function toggleFav(id) {
+      const idx = state.favs.indexOf(id);
+      if (idx >= 0) state.favs.splice(idx, 1);
+      else state.favs.push(id);
+      renderAll();
+    }
+
+    function getFilteredDocs() {
+      return state.docs.filter(d => {
+        if (state.onlyFavs && !state.favs.includes(d.id)) return false;
+        if (!state.onlyFavs && state.category !== "ALL" && d.category !== state.category) return false;
+        if (state.search) {
+          const hay = `${d.title} ${d.category} ${d.format} ${d.owner} ${d.description}`.toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSidebar() {
+      const navViews = document.getElementById("navViews");
+      navViews.innerHTML = `
+        <li>
+          <button type="button" class="nav-btn ${!state.onlyFavs && state.category === "ALL" ? "active" : ""}" onclick="selectView(false)">
+            <span class="nav-left"><i data-lucide="folder" style="width:15px;height:15px;"></i>Todos</span>
+            <span class="nav-count">${state.docs.length}</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-btn ${state.onlyFavs ? "active" : ""}" onclick="selectView(true)">
+            <span class="nav-left"><i data-lucide="star" style="width:15px;height:15px;"></i>Favoritos</span>
+            <span class="nav-count">${state.favs.length}</span>
+          </button>
+        </li>
+      `;
+
+      const navCats = document.getElementById("navCategories");
+      navCats.innerHTML = CATEGORIES.map(cat => {
+        const count = state.docs.filter(d => d.category === cat).length;
+        const active = !state.onlyFavs && state.category === cat;
+        return `
+          <li>
+            <button type="button" class="nav-btn ${active ? "active" : ""}" onclick="selectCategory('${esc(cat)}')">
+              <span class="nav-left"><i data-lucide="tag" style="width:14px;height:14px;"></i>${esc(cat)}</span>
+              <span class="nav-count">${count}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("roleLabel").textContent = state.isAdmin ? "Modo Admin" : "Modo Equipo";
+      const roleBtn = document.getElementById("roleToggleBtn");
+      roleBtn.textContent = state.isAdmin ? "Equipo" : "Admin";
+      roleBtn.classList.toggle("admin", state.isAdmin);
+      document.getElementById("addDocBtn").style.display = state.isAdmin ? "inline-flex" : "none";
+    }
+
+    function renderKPIs() {
+      document.getElementById("kpiTotal").textContent = state.docs.length;
+      document.getElementById("kpiCats").textContent = CATEGORIES.length;
+      document.getElementById("kpiFavs").textContent = state.favs.length;
+      document.getElementById("kpiDrive").textContent = state.docs.filter(d => Boolean(d.driveUrl)).length;
     }
 
     function rowHtml(d) {
+      const safeId = esc(d.id);
       const isFav = state.favs.includes(d.id);
       const active = state.selectedId === d.id ? "active-row" : "";
-      const previewSrc = safeUrl(normalizePreviewUrl(d.previewUrl));
-      const hasPreview = previewSrc !== "#";
+      const thumbSrc = safeUrl(getDriveThumbnail(d.driveUrl));
+      const hasThumb = thumbSrc !== "#";
+      const fmt = esc(d.format || "PDF");
       const canva = (state.isAdmin && d.canvaUrl)
-        ? `<a class="icon-btn canva" href="${safeUrl(d.canvaUrl)}" target="_blank" rel="noopener noreferrer" title="Editar en Canva" onclick="event.stopPropagation()"><i data-lucide="sparkles" style="width:14px;height:14px;"></i></a>`
+        ? `<a class="icon-btn canva" href="${safeUrl(d.canvaUrl)}" target="_blank" rel="noopener noreferrer" title="Canva" onclick="event.stopPropagation()"><i data-lucide="sparkles" style="width:14px;height:14px;"></i></a>`
         : "";
 
       return `
-        <tr class="${active}" onclick="openDrawer('${d.id}')">
-          <td class="mono" style="font-size:11.5px;color:var(--muted);">${esc(d.code)}</td>
+        <tr class="${active}" onclick="openDrawer('${safeId}')">
           <td>
             <div class="doc-cell">
-              <div class="thumb-box" title="Vista previa de descarga">
-                ${hasPreview
-                  ? `<img src="${previewSrc}" alt="Preview ${esc(d.title)}" loading="lazy" onerror="handleThumbError(this)" />
-                     <div class="thumb-fallback" data-fmt="${esc(d.format)}" style="display:none;"><span>${esc(d.format)}</span></div>`
-                  : `<div class="thumb-fallback" data-fmt="${esc(d.format)}"><span>${esc(d.format)}</span></div>`
-                }
+              <div class="thumb-box">
+                ${hasThumb
+                  ? `<img src="${thumbSrc}" alt="${esc(d.title)}" loading="lazy" onerror="handleThumbError(this)" /><div class="thumb-fallback" style="display:none;">${fmt}</div>`
+                  : `<div class="thumb-fallback">${fmt}</div>`}
               </div>
               <div>
-                <div class="doc-title">${esc(d.title)}</div>
-                <div class="doc-sub">${esc(d.category)} · ${esc(d.owner || "Equipo")} · <span class="mono">${esc(d.size || "—")}</span></div>
+                <p class="doc-title">${esc(d.title)}</p>
+                <div class="doc-sub">${esc(d.owner || "CETLOG")} · <span class="mono">${esc(d.size || "—")}</span></div>
               </div>
             </div>
           </td>
           <td><span class="tag">${esc(d.category)}</span></td>
-          <td class="mono" style="font-size:11.5px;">${esc(d.version || "v1.0")}</td>
-          <td><span class="tag ${statusTag(d.status)}">${esc(d.status || "Vigente")}</span></td>
-          <td class="mono" style="font-size:11.5px;color:var(--muted);">${esc(d.updated || "—")}</td>
+          <td><span class="tag mono">${fmt}</span></td>
           <td style="text-align:right;" onclick="event.stopPropagation()">
             <div class="actions-cell">
-              <button class="icon-btn ${isFav ? "fav" : ""}" title="Favorito" onclick="toggleFav('${d.id}')">
+              <button type="button" class="icon-btn ${isFav ? "fav" : ""}" onclick="toggleFav('${safeId}')" title="Favorito">
                 <i data-lucide="star" style="width:14px;height:14px;"></i>
               </button>
-              <a class="icon-btn" href="${safeUrl(d.driveUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir en Google Drive">
+              <a class="icon-btn" href="${safeUrl(d.driveUrl)}" target="_blank" rel="noopener noreferrer" title="Abrir en Drive">
                 <i data-lucide="external-link" style="width:14px;height:14px;"></i>
               </a>
               ${canva}
@@ -1907,406 +1196,179 @@
     }
 
     function cardHtml(d) {
+      const safeId = esc(d.id);
       const isFav = state.favs.includes(d.id);
       const active = state.selectedId === d.id ? "active-card" : "";
-      const previewSrc = safeUrl(normalizePreviewUrl(d.previewUrl));
-      const hasPreview = previewSrc !== "#";
-      const canva = (state.isAdmin && d.canvaUrl)
-        ? `<a href="${safeUrl(d.canvaUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="font-size:11px;font-weight:700;color:var(--orange);text-decoration:none;">Canva</a>`
-        : "";
+      const thumbSrc = safeUrl(getDriveThumbnail(d.driveUrl));
+      const hasThumb = thumbSrc !== "#";
+      const fmt = esc(d.format || "PDF");
 
       return `
-        <article class="doc-card ${active}" onclick="openDrawer('${d.id}')">
+        <article class="doc-card ${active}" onclick="openDrawer('${safeId}')">
           <div>
             <div class="doc-card-top">
-              <span class="tag mono">${esc(d.code)} · ${esc(d.format)}</span>
-              <span class="tag ${statusTag(d.status)}">${esc(d.status || "Vigente")}</span>
+              <span class="tag">${esc(d.category)}</span>
+              <span class="tag mono">${fmt}</span>
             </div>
             <div class="card-preview">
-              ${hasPreview
-                ? `<img src="${previewSrc}" alt="Preview ${esc(d.title)}" loading="lazy" onerror="handleThumbError(this)" />
-                   <div class="card-preview-fallback" style="display:none;">
-                     <span class="card-preview-fmt mono">${esc(d.format)}</span>
-                     <div class="card-preview-lines"><span style="width:76%;"></span><span class="line-accent"></span><span style="width:58%;"></span></div>
-                   </div>`
-                : `<div class="card-preview-fallback">
-                     <span class="card-preview-fmt mono">${esc(d.format)}</span>
-                     <div class="card-preview-lines"><span style="width:76%;"></span><span class="line-accent"></span><span style="width:58%;"></span></div>
-                   </div>`
-              }
+              ${hasThumb
+                ? `<img src="${thumbSrc}" alt="${esc(d.title)}" loading="lazy" onerror="handleThumbError(this)" /><div class="card-preview-fallback" style="display:none;"><span class="card-preview-fmt mono">${fmt}</span><div class="card-preview-lines"><span style="width:76%;"></span><span class="line-accent"></span><span style="width:55%;"></span></div></div>`
+                : `<div class="card-preview-fallback"><span class="card-preview-fmt mono">${fmt}</span><div class="card-preview-lines"><span style="width:76%;"></span><span class="line-accent"></span><span style="width:55%;"></span></div></div>`}
             </div>
-            <h3 class="doc-title" style="font-size:14px;margin-top:12px;">${esc(d.title)}</h3>
-            <div class="doc-sub" style="margin-bottom:8px;">${esc(d.category)} · <span class="mono">${esc(d.version || "v1.0")}</span></div>
+            <h3 class="doc-title" style="margin-top:10px;">${esc(d.title)}</h3>
+            <div class="doc-sub" style="margin-bottom:8px;">${esc(d.owner || "CETLOG")}</div>
             <p class="doc-card-desc">${esc(d.description || "")}</p>
           </div>
           <div class="doc-card-foot">
-            <span class="mono" style="font-size:10.5px;color:var(--muted);">${esc(d.updated || "—")}</span>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button class="icon-btn ${isFav ? "fav" : ""}" style="width:28px;height:28px;" onclick="event.stopPropagation();toggleFav('${d.id}')">
-                <i data-lucide="star" style="width:13px;height:13px;"></i>
-              </button>
-              <a href="${safeUrl(d.driveUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="font-size:11px;font-weight:700;color:var(--navy);text-decoration:none;">Drive</a>
-              ${canva}
-            </div>
+            <button type="button" class="icon-btn ${isFav ? "fav" : ""}" onclick="event.stopPropagation();toggleFav('${safeId}')">
+              <i data-lucide="star" style="width:13px;height:13px;"></i>
+            </button>
+            <a href="${safeUrl(d.driveUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="font-size:12px;font-weight:700;color:var(--navy);text-decoration:none;">Google Drive</a>
           </div>
         </article>
       `;
     }
 
-    function setCategory(cat) {
-      state.category = cat;
-      const map = {
-        ALL: ["Todos los documentos", "Repositorio centralizado con archivos finales en Google Drive."],
-        FAV: ["Favoritos", "Documentos destacados para acceso rápido."]
-      };
-      const [t, desc] = map[cat] || [cat, `Carpeta de ${cat} sincronizada desde Google Drive.`];
-      document.getElementById("pageTitle").textContent = t;
-      document.getElementById("pageDesc").textContent = desc;
-      toggleSidebar(false);
-      renderAll();
-    }
+    function renderDocs() {
+      const area = document.getElementById("docsArea");
+      const list = getFilteredDocs();
 
-    function setFormat(fmt) { state.format = fmt; renderDocs(); lucide.createIcons(); }
-    function setView(v) { state.view = v; saveLocal(); renderDocs(); lucide.createIcons(); }
+      if (!list.length) {
+        area.innerHTML = `<div class="table-panel" style="padding:28px;text-align:center;color:var(--muted);font-size:13px;">No hay documentos que coincidan con el filtro.</div>`;
+        return;
+      }
 
-    function resetFilters() {
-      state.category = "ALL";
-      state.format = "ALL";
-      state.search = "";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("formatFilter").value = "ALL";
-      setCategory("ALL");
-    }
-
-    function toggleSidebar(open) {
-      const sb = document.getElementById("sidebar");
-      const bd = document.getElementById("sidebarBackdrop");
-      const next = typeof open === "boolean" ? open : !sb.classList.contains("open");
-      sb.classList.toggle("open", next);
-      bd.classList.toggle("open", next);
+      if (state.view === "grid") {
+        area.innerHTML = `<div class="cards-grid">${list.map(cardHtml).join("")}</div>`;
+      } else {
+        area.innerHTML = `
+          <div class="table-panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Documento</th>
+                    <th>Categoría</th>
+                    <th>Formato</th>
+                    <th style="text-align:right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>${list.map(rowHtml).join("")}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
     }
 
     function openDrawer(id) {
-      state.selectedId = id;
-      fillDrawer(id);
-      document.getElementById("drawer").classList.add("open");
+      const doc = getDocById(id);
+      if (!doc) return;
+      state.selectedId = doc.id;
+
+      document.getElementById("drawerCat").textContent = doc.category;
+      document.getElementById("drawerTitle").textContent = doc.title;
+      document.getElementById("drawerDesc").textContent = doc.description || "Sin descripción.";
+      document.getElementById("drawerFmt").textContent = doc.format || "PDF";
+      document.getElementById("drawerOwner").textContent = doc.owner || "CETLOG";
+      document.getElementById("drawerSize").textContent = doc.size || "—";
+
+      const link = document.getElementById("drawerDriveLink");
+      const safeDrive = safeUrl(doc.driveUrl);
+      link.href = safeDrive;
+
+      const thumbSrc = safeUrl(getDriveThumbnail(doc.driveUrl));
+      const preview = document.getElementById("drawerPreview");
+      if (thumbSrc !== "#") {
+        preview.innerHTML = `<img src="${thumbSrc}" alt="${esc(doc.title)}" onerror="handleThumbError(this)" /><div class="thumb-fallback" style="display:none;">${esc(doc.format || "PDF")}</div>`;
+      } else {
+        preview.innerHTML = `<div class="thumb-fallback">${esc(doc.format || "PDF")}</div>`;
+      }
+
       document.getElementById("drawerBackdrop").classList.add("open");
       renderDocs();
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeDrawer() {
       state.selectedId = null;
-      document.getElementById("drawer").classList.remove("open");
       document.getElementById("drawerBackdrop").classList.remove("open");
       renderDocs();
-      lucide.createIcons();
+      refreshIcons();
     }
 
-    function fillDrawer(id) {
-      const d = state.docs.find(x => x.id === id);
-      if (!d) return;
-      const isFav = state.favs.includes(d.id);
-      const previewSrc = safeUrl(normalizePreviewUrl(d.previewUrl));
-      const hasPreview = previewSrc !== "#";
-
-      document.getElementById("dCode").textContent = d.code;
-      document.getElementById("dStatus").textContent = d.status || "Vigente";
-      document.getElementById("dStatus").className = `tag ${statusTag(d.status)}`;
-      document.getElementById("dFormat").textContent = d.format;
-      document.getElementById("dTitle").textContent = d.title;
-      document.getElementById("dCategory").textContent = d.category;
-      document.getElementById("dVersion").textContent = d.version || "v1.0";
-      document.getElementById("dDesc").textContent = d.description || "Sin descripción.";
-      document.getElementById("dOwner").textContent = d.owner || "—";
-      document.getElementById("dDate").textContent = d.updated || "—";
-      document.getElementById("dSize").textContent = d.size || "—";
-
-      const imgEl = document.getElementById("dPreviewImg");
-      const fbEl = document.getElementById("dPreviewFallback");
-      const ovEl = document.getElementById("dPreviewOverlay");
-      const zoomBtn = document.getElementById("dZoomBtn");
-
-      if (hasPreview) {
-        imgEl.onload = () => {
-          imgEl.style.display = "block";
-          fbEl.style.display = "none";
-          ovEl.style.display = "flex";
-        };
-        imgEl.onerror = () => {
-          imgEl.style.display = "none";
-          fbEl.style.display = "flex";
-          ovEl.style.display = "none";
-        };
-        imgEl.src = previewSrc;
-        imgEl.alt = `Vista previa de ${d.title}`;
-        document.getElementById("dPreviewCaption").textContent = `Vista previa · ${d.format}`;
-        zoomBtn.onclick = () => openLightbox(d, previewSrc);
-      } else {
-        imgEl.removeAttribute("src");
-        imgEl.style.display = "none";
-        fbEl.style.display = "flex";
-        ovEl.style.display = "none";
-        zoomBtn.onclick = null;
-      }
-
-      document.getElementById("dDriveLink").href = safeUrl(d.driveUrl);
-      const canva = document.getElementById("dCanvaLink");
-      canva.href = safeUrl(d.canvaUrl);
-      canva.style.opacity = d.canvaUrl ? "1" : "0.45";
-      canva.style.pointerEvents = d.canvaUrl ? "auto" : "none";
-
-      const favBtn = document.getElementById("dFavBtn");
-      favBtn.className = `btn ${isFav ? "btn-orange" : ""}`;
-      favBtn.innerHTML = `<i data-lucide="star" style="width:14px;height:14px;"></i><span>${isFav ? "En favoritos" : "Favorito"}</span>`;
-      favBtn.onclick = () => toggleFav(d.id);
-
-      document.getElementById("dCopyBtn").onclick = () => copyText(d.driveUrl, d.title);
-      document.getElementById("dEditBtn").onclick = () => openDocModal(d.id);
-      document.getElementById("dDeleteBtn").onclick = () => deleteDoc(d.id);
-    }
-
-    function handleAuth() {
-      if (state.isAdmin) {
-        state.isAdmin = false;
-        state.token = "";
-        toast("Sesión de administrador cerrada.");
-        renderAll();
-        return;
-      }
-      document.getElementById("adminPass").value = "";
-      loginDialog.showModal();
-    }
-
-    async function submitLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById("adminPass").value.trim();
-      if (!pass) return;
-
-      if (!API_URL.startsWith("http")) {
-        state.isAdmin = true;
-        state.token = "local-dev";
-        loginDialog.close();
-        toast("Modo Administrador activado (prueba local).");
-        renderAll();
-        return;
-      }
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "login", password: pass })
-        });
-        const data = await res.json();
-        if (!data.ok) {
-          toast("Clave de administrador incorrecta.");
-          return;
-        }
-        state.isAdmin = true;
-        state.token = data.token || pass;
-        loginDialog.close();
-        await fetchRemote();
-        toast("Sesión de administrador iniciada.");
-        renderAll();
-      } catch {
-        toast("Error de conexión al validar la clave.");
-      }
-    }
-
-    function openLightbox(doc, src) {
-      document.getElementById("lbCode").textContent = doc.code;
-      document.getElementById("lbFormat").textContent = doc.format;
-      document.getElementById("lbTitle").textContent = doc.title;
-      document.getElementById("lbDrive").href = safeUrl(doc.driveUrl);
-      const lbImg = document.getElementById("lbImg");
-      lbImg.src = src;
-      lbImg.alt = `Ampliación de ${doc.title}`;
-      document.getElementById("lightbox").classList.add("open");
-      lucide.createIcons();
-    }
-
-    function closeLightbox(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    function openDocModal(id = null) {
-      if (!state.isAdmin) return;
-      docForm.reset();
-      if (id) {
-        const d = state.docs.find(x => x.id === id);
-        if (!d) return;
-        document.getElementById("docModalTitle").textContent = "Editar documento";
-        document.getElementById("fId").value = d.id;
-        document.getElementById("fCode").value = d.code;
-        document.getElementById("fVersion").value = d.version || "v1.0";
-        document.getElementById("fTitle").value = d.title;
-        document.getElementById("fCategory").value = d.category;
-        document.getElementById("fFormat").value = d.format;
-        document.getElementById("fOwner").value = d.owner || "";
-        document.getElementById("fStatus").value = d.status || "Vigente";
-        document.getElementById("fSize").value = d.size || "";
-        document.getElementById("fDate").value = d.updated || "";
-        document.getElementById("fDrive").value = d.driveUrl || "";
-        document.getElementById("fPreview").value = d.previewUrl || "";
-        document.getElementById("fCanva").value = d.canvaUrl || "";
-        document.getElementById("fDesc").value = d.description || "";
-      } else {
-        document.getElementById("docModalTitle").textContent = "Registrar documento";
-        document.getElementById("fId").value = "";
-        document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
-      }
-      docDialog.showModal();
-    }
-
-    async function submitDoc(e) {
-      e.preventDefault();
-      if (!state.isAdmin) return;
-      const payload = {
-        id: document.getElementById("fId").value || String(Date.now()),
-        code: document.getElementById("fCode").value.trim(),
-        version: document.getElementById("fVersion").value.trim() || "v1.0",
-        title: document.getElementById("fTitle").value.trim(),
-        category: document.getElementById("fCategory").value,
-        format: document.getElementById("fFormat").value,
-        owner: document.getElementById("fOwner").value.trim(),
-        status: document.getElementById("fStatus").value,
-        size: document.getElementById("fSize").value.trim() || "—",
-        updated: document.getElementById("fDate").value || new Date().toISOString().slice(0, 10),
-        driveUrl: document.getElementById("fDrive").value.trim(),
-        previewUrl: normalizePreviewUrl(document.getElementById("fPreview").value.trim()),
-        canvaUrl: document.getElementById("fCanva").value.trim(),
-        description: document.getElementById("fDesc").value.trim()
-      };
-
-      if (API_URL.startsWith("http")) {
-        try {
-          const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "upsert", token: state.token, doc: payload }) });
-          const data = await res.json();
-          if (!data.ok) return toast("Sin permisos para guardar.");
-          await fetchRemote();
-        } catch {
-          return toast("Error al guardar en Apps Script.");
-        }
-      } else {
-        const idx = state.docs.findIndex(x => x.id === payload.id);
-        if (idx >= 0) state.docs[idx] = payload;
-        else state.docs.unshift(payload);
-        saveLocal();
-      }
-
-      docDialog.close();
-      state.selectedId = payload.id;
-      toast("Documento guardado.");
-      renderAll();
-    }
-
-    async function deleteDoc(id) {
-      if (!state.isAdmin) return;
-      if (API_URL.startsWith("http")) {
-        try {
-          const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "delete", token: state.token, id }) });
-          const data = await res.json();
-          if (!data.ok) return toast("Sin permisos para eliminar.");
-          await fetchRemote();
-        } catch {
-          return toast("Error al eliminar en Apps Script.");
-        }
-      } else {
-        state.docs = state.docs.filter(x => x.id !== id);
-        state.favs = state.favs.filter(x => x !== id);
-        saveLocal();
-      }
-      if (state.selectedId === id) closeDrawer();
-      toast("Documento eliminado.");
-      renderAll();
-    }
-
-    async function fetchRemote() {
-      if (!API_URL.startsWith("http")) return;
-      const url = state.isAdmin
-        ? `${API_URL}?action=adminDocs&token=${encodeURIComponent(state.token)}`
-        : `${API_URL}?action=list`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (Array.isArray(data.docs)) {
-        state.docs = data.docs.map(d => ({ ...d, canvaUrl: state.isAdmin ? (d.canvaUrl || "") : "" }));
-      }
-    }
-
-    function toggleFav(id) {
-      const i = state.favs.indexOf(id);
-      if (i >= 0) state.favs.splice(i, 1);
-      else state.favs.push(id);
-      saveLocal();
-      renderAll();
-    }
-
-    function copyText(text, title) {
+    function copySelectedLink() {
+      const doc = getDocById(state.selectedId);
+      if (!doc || !doc.driveUrl) return;
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
+      ta.value = doc.driveUrl;
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand("copy");
-        toast(`Enlace copiado: ${title}`);
-      } catch {
-        toast("No se pudo copiar.");
+        showToast("Enlace copiado");
+      } catch (_e) {
+        showToast("No se pudo copiar");
       }
       document.body.removeChild(ta);
     }
 
-    function toast(msg) {
-      const wrap = document.getElementById("toastWrap");
-      const el = document.createElement("div");
-      el.className = "toast";
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2600);
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
     }
 
-    function esc(v) {
-      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
     }
 
-    function safeUrl(u) {
-      const s = String(u ?? "").trim();
-      return /^https?:\/\//i.test(s) ? esc(s) : "#";
-    }
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      state.search = e.target.value;
-      renderDocs();
-      lucide.createIcons();
-    });
-
-    document.addEventListener("keydown", e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        document.getElementById("searchInput").focus();
-      } else if (e.key === "Escape") {
-        closeLightbox();
-        closeDrawer();
-      }
-    });
-
-    (async function init() {
-      if (/Mac|iPhone|iPad/i.test(navigator.platform)) {
-        document.getElementById("shortcutBadge").textContent = "⌘K";
-      }
-      try {
-        await fetchRemote();
-      } catch {
-        toast("Sin conexión remota; usando respaldo local.");
-      }
+    function submitNewDoc(ev) {
+      ev.preventDefault();
+      const title = document.getElementById("inTitle").value.trim();
+      if (!title) return;
+      const newDoc = {
+        id: String(Date.now()),
+        title,
+        category: document.getElementById("inCat").value,
+        format: document.getElementById("inFmt").value,
+        owner: "Admin",
+        size: "—",
+        driveUrl: document.getElementById("inDrive").value.trim(),
+        canvaUrl: "",
+        description: document.getElementById("inDesc").value.trim()
+      };
+      state.docs.unshift(newDoc);
+      ev.target.reset();
+      closeAddModal();
       renderAll();
-    })();
+      showToast("Documento agregado");
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderKPIs();
+      renderDocs();
+      refreshIcons();
+    }
+
+    function recoverPreview() {
+      state.docs = SEED_DOCS.map(d => ({ ...d }));
+      state.favs = ["1", "5"];
+      state.category = "ALL";
+      state.onlyFavs = false;
+      state.search = "";
+      const input = document.getElementById("searchInput");
+      if (input) input.value = "";
+      document.getElementById("pageTitle").textContent = "Todos los documentos";
+      renderAll();
+    }
+
+    recoverPreview();
   </script>
 </body>
 </html>
